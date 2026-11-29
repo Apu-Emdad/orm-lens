@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **drift: multi-table inheritance through an abstract class keeps
+  `<parent>_ptr`.** For `Comment(BookStatus)`, where `BookStatus(Status)` is
+  abstract and `Status` is concrete, Django adds `status_ptr` to `Comment`,
+  but `drift` reported the migrated column as no longer declared. The
+  implicit parent link is now looked up through abstract classes, as it
+  already was through proxy models. Fixes #373 (#393).
+
 - **migration-risk: an explicit `None` reverse counts as no reverse.**
   `RunPython(forward, None)`, `RunPython(forward, reverse_code=None)` and
   `RunSQL(sql, reverse_sql=None)` are irreversible in Django, the same as
